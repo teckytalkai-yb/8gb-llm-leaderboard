@@ -1,0 +1,128 @@
+{
+  "suite": "2026-12-07.1",
+  "date": "2026-12-07",
+  "model": "ref-only",
+  "quant": "",
+  "file": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "where": "local",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900H",
+    "ram": "32 GB RAM",
+    "llamaCpp": "1.1.1-dev",
+    "text": "13th Gen Intel(R) Core(TM) i9-13900H, NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 32 GB RAM, llama.cpp 1.1.1-dev"
+  },
+  "settings": "|",
+  "speed": {},
+  "memory": {
+    "vramPeakMiB": 0,
+    "ramPeakMiB": 0
+  },
+  "code": [],
+  "summary": null,
+  "tools": [],
+  "replies": {},
+  "fits": true,
+  "score": 0,
+  "reference": {
+    "suite": "2026-12-07.1",
+    "date": "2026-12-07",
+    "model": "openai/gpt-6-luna",
+    "quant": "",
+    "where": "api (OpenRouter)",
+    "code": [
+      {
+        "id": "slugify",
+        "passed": 5,
+        "total": 5,
+        "errors": []
+      },
+      {
+        "id": "parseDuration",
+        "passed": 7,
+        "total": 7,
+        "errors": []
+      },
+      {
+        "id": "mergeIntervals",
+        "passed": 5,
+        "total": 5,
+        "errors": []
+      }
+    ],
+    "summary": {
+      "words": 66,
+      "kept": [
+        "place",
+        "households",
+        "cost",
+        "end",
+        "energy"
+      ],
+      "facts": 5,
+      "of": 5,
+      "withinLimit": true,
+      "pass": true
+    },
+    "tools": [
+      {
+        "id": "weather",
+        "pass": true,
+        "reason": "ok"
+      },
+      {
+        "id": "time",
+        "pass": true,
+        "reason": "ok"
+      },
+      {
+        "id": "no-tool",
+        "pass": true,
+        "reason": "answered directly"
+      }
+    ],
+    "replies": {
+      "code:slugify": "```js\nfunction slugify(text) {\n  return text.toLowerCase().replace(/[^a-z0-9]+/g, \"-\").replace(/^-|-$/g, \"\");\n}\n```",
+      "code:parseDuration": "```js\nfunction parseDuration(text) {\n  if (typeof text !== \"string\") return null;\n\n  const match = /^(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?$/.exec(text);\n  if (!match || !match[0]) return null;\n\n  const seconds =\n    Number(match[1] || 0) * 3600 +\n    Number(match[2] || 0) * 60 +\n    Number(match[3] || 0);\n\n  return Number.isFinite(seconds) ? seconds : null;\n}\n```",
+      "code:mergeIntervals": "```js\nfunction mergeIntervals(intervals) {\n  const sorted = intervals.map(([start, end]) => [start, end]).sort((a, b) => a[0] - b[0]);\n  const merged = [];\n\n  for (const [start, end] of sorted) {\n    const last = merged[merged.length - 1];\n\n    if (last && start <= last[1]) {\n      last[1] = Math.max(last[1], end);\n    } else {\n      merged.push([start, end]);\n    }\n  }\n\n  return merged;\n}\n```",
+      "summary": "Lake Arden approved a €3.8 million water-plant upgrade serving 41,000 households. It will replace four pumps, rebuild two filter beds, add rooftop solar and pipeline sensors. Work runs from April to March 2028, with reduced capacity and possible lower night pressure from 1–5 a.m. Energy use is expected to fall 22%, and water bills will not rise this year. Two council members opposed the solar location.",
+      "tool:weather": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_160a4d6996674e5d8765fc3035081036",
+            "function": {
+              "name": "get_weather",
+              "arguments": "{\"city\":\"Turin\",\"unit\":\"celsius\"}"
+            }
+          }
+        ]
+      },
+      "tool:time": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_c31665d47569420e9d6f73e4e475ad1b",
+            "function": {
+              "name": "get_time",
+              "arguments": "{\"timezone\":\"Asia/Tokyo\"}"
+            }
+          }
+        ]
+      },
+      "tool:no-tool": {
+        "content": "Blue",
+        "tool_calls": []
+      }
+    },
+    "speed": {},
+    "memory": {},
+    "fits": true,
+    "settings": "temperature 0",
+    "score": 100
+  }
+}

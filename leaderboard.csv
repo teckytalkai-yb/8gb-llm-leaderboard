@@ -1,0 +1,4 @@
+date,model,quant,where,suite,score,code,summary,tools,tg_0,tg_4k,tg_32k,pp_4k,tg_tasks,vram_peak_mib,ram_peak_mib,fits,settings
+2026-12-07,Qwen4-35B-A3B (cpu-moe + MTP),UD-IQ4_XS,local,2026-12-07.1,100,17/17,5/5,3/3,,,,,18,5545,18096,yes,--cpu-moe --moe-cache-mib 2048 --spec-type draft-mtp --spec-draft-n-max 2
+2026-12-07,Qwen4-35B-A3B,UD-IQ4_XS,local,2026-12-07.1,100,17/17,5/5,3/3,27.8,29.9,29.2,240.2,30.2,6183,18106,yes,auto fit (llama-server); speed: llama-bench -ncmoe 99
+2026-12-07,openai/gpt-6-luna,,api (OpenRouter),2026-12-07.1,100,17/17,5/5,3/3,,,,,,,,yes,temperature 0
